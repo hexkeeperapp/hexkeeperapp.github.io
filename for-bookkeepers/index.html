@@ -60,6 +60,14 @@
     .brand .mark { width: 30px; height: 30px; border-radius: 7px; object-fit: cover; display: block; flex: none; }
     nav .links a { color: var(--muted); font-size: 0.95rem; margin-left: 22px; }
     nav .links a:hover { color: var(--fg); text-decoration: none; }
+    /* Phones: logo on its own row, the menu on one row below it. Links never break
+       mid-label; .wide-only links (also reachable elsewhere) are hidden. */
+    @media (max-width: 520px) {
+      nav { flex-direction: column; align-items: flex-start; gap: 10px; padding-bottom: 14px; }
+      nav .links { display: flex; gap: 20px; }
+      nav .links a { margin-left: 0; white-space: nowrap; }
+      nav .links .wide-only { display: none; }
+    }
 
     .hero {
       background: linear-gradient(150deg, var(--grad-top), var(--grad-mid) 55%, var(--grad-bot));
@@ -67,7 +75,8 @@
       padding: 72px 24px 84px; margin-top: 8px;
     }
     .hero .kicker { font-weight: 600; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase;
-      color: rgba(255,255,255,0.8); margin: 0 0 14px; }
+      color: rgba(255,255,255,0.8); margin: 0 auto 14px; }
+    .nowrap { white-space: nowrap; }
     .hero h1 {
       font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.1;
       letter-spacing: -0.02em; margin: 0 auto 18px; max-width: 20ch;
@@ -129,7 +138,7 @@
   <nav>
     <a class="brand" href="/"><img class="mark" src="/icon.png" width="30" height="30" alt="">Hexkeeper</a>
     <span class="links">
-      <a href="#how">How it works</a>
+      <a class="wide-only" href="#how">How it works</a>
       <a href="#partner">Partner with us</a>
       <a href="/">For business owners</a>
     </span>
@@ -137,7 +146,7 @@
 
   <header class="hero">
     <p class="kicker">For bookkeepers and BAS agents</p>
-    <h1>Your smallest clients, BAS-ready</h1>
+    <h1>Your smallest clients, <span class="nowrap">BAS-ready</span></h1>
     <p>Your sole trader and small business clients keep their records on their iPhone as they go. You work in the
        same books, and it costs you nothing.</p>
     <a class="cta" href="#partner">Partner with us</a>

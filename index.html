@@ -65,6 +65,14 @@
     }
     nav .links a { color: var(--muted); font-size: 0.95rem; margin-left: 22px; }
     nav .links a:hover { color: var(--fg); text-decoration: none; }
+    /* Phones: logo on its own row, the menu on one row below it. Links never break
+       mid-label; .wide-only links (also reachable elsewhere) are hidden. */
+    @media (max-width: 520px) {
+      nav { flex-direction: column; align-items: flex-start; gap: 10px; padding-bottom: 14px; }
+      nav .links { display: flex; gap: 20px; }
+      nav .links a { margin-left: 0; white-space: nowrap; }
+      nav .links .wide-only { display: none; }
+    }
 
     /* Hero */
     .hero {
@@ -156,7 +164,8 @@
     <span class="links">
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
-      <a href="/privacy/">Privacy</a>
+      <a href="/for-bookkeepers/">For bookkeepers</a>
+      <a class="wide-only" href="/privacy/">Privacy</a>
     </span>
   </nav>
 
@@ -233,7 +242,8 @@
           <div class="ic">👥</div>
           <h3>Work together</h3>
           <p>Invite a bookkeeper or accountant into your business with the Company plan. Everyone
-             sees the same books, scoped to that business.</p>
+             sees the same books, scoped to that business.
+             <a href="/for-bookkeepers/">Bookkeepers: see how it works for you.</a></p>
         </div>
         <div class="feature">
           <div class="ic">🔒</div>
